@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大愛徵信社 - 林其鋒組長 | 實戰派調查專家</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* 暗黑系配色：營造神秘、專業、行動派的感覺 */
+            --bg-dark: #121212;
+            --bg-panel: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            
+            /* 大愛品牌紅：做成霓虹光感 */
+            --brand-red: #D7000F;
+            --brand-red-glow: rgba(215, 0, 15, 0.5);
+            
+            /* 金色點綴：象徵品質與破案率 */
+            --accent-gold: #FFD700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand i { color: var(--brand-red); font-size: 1.5rem; }
+        .nav-brand span { color: white; }
+        
+        .nav-contact {
+            color: var(--brand-red);
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            border: 1px solid var(--brand-red);
+            padding: 5px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .nav-contact:hover {
+            background: var(--brand-red);
+            color: white;
+            box-shadow: 0 0 15px var(--brand-red-glow);
+        }
+
+        /* --- Hero Section (封面) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1494959764136-6be9eb3c261e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #121212 90%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 0 1rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--brand-red);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            transform: skew(-10deg);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .hero h1 span {
+            color: var(--brand-red);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h1 span::after {
+            content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 10px;
+            background: var(--brand-red); z-index: -1; opacity: 0.5;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--brand-red);
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .hero-btn:hover::before { left: 0; }
+        .hero-btn:hover { border-color: var(--brand-red); box-shadow: 0 0 20px var(--brand-red-glow); }
+
+        /* --- About Agent (個人特質) --- */
+        .agent-profile {
+            padding: 5rem 1rem;
+            background-color: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-container {
+            max-width: 1000px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            background: var(--bg-panel);
+            padding: 3rem;
+            border-left: 5px solid var(--brand-red);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .profile-stats {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-box h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--brand-red);
+            margin-bottom: 0.2rem;
+        }
+        
+        .stat-box p { font-size: 0.9rem; color: var(--text-muted); }
+
+        .profile-text {
+            flex: 1.5;
+            min-width: 300px;
+        }
+
+        .profile-text h2 { font-size: 2rem; margin-bottom: 1rem; color: white; }
+        .profile-text p { margin-bottom: 1.5rem; color: #ccc; text-align: justify; }
+
+        /* --- Services (Z-Pattern Layout) --- */
+        .services-section {
+            padding: 5rem 1rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 { font-size: 2.5rem; color: white; margin-bottom: 0.5rem; }
+        .section-header span { color: var(--brand-red); font-weight: 700; letter-spacing: 2px; }
+
+        .service-row {
+            display: flex;
+            max-width: 1100px;
+            margin: 0 auto 4rem auto;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .service-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .service-img {
+            flex: 1;
+            position: relative;
+        }
+
+        .service-img img {
+            width: 100%;
+            border-radius: 4px;
+            filter: grayscale(100%) contrast(1.2);
+            transition: 0.5s;
+            border: 1px solid #333;
+        }
+
+        .service-row:hover .service-img img {
+            filter: grayscale(0%) contrast(1);
+            border-color: var(--brand-red);
+            box-shadow: 0 0 20px rgba(215, 0, 15, 0.2);
+        }
+
+        .service-content {
+            flex: 1;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--brand-red);
+            margin-bottom: 1rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .service-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 20px;
+            position: relative;
+            color: #ddd;
+        }
+
+        .service-list li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 10px;
+            width: 8px; height: 2px;
+            background: var(--brand-red);
+        }
+
+        /* --- Workflow (Timeline) --- */
+        .workflow {
+            background-color: var(--bg-panel);
+            padding: 5rem 1rem;
+            position: relative;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 3rem auto 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%; top: 0; height: 100%; width: 2px;
+            background: #333;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50px;
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 50px;
+            padding-right: 0;
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -10px; top: 0;
+            width: 20px; height: 20px;
+            background: var(--brand-red);
+            border-radius: 50%;
+            border: 4px solid var(--bg-panel);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px; right: auto;
+        }
+
+        .timeline-content {
+            background: #252525;
+            padding: 1.5rem;
+            border-radius: 4px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        
+        .timeline-item:hover .timeline-content {
+            border-color: var(--brand-red);
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h4 { color: white; margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .timeline-content p { color: #aaa; font-size: 0.9rem; }
+
+        /* --- CTA / Contact --- */
+        .contact-section {
+            padding: 5rem 1rem;
+            text-align: center;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'), #121212;
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(30, 30, 30, 0.8);
+            padding: 3rem;
+            border: 1px solid #444;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .contact-box::after {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--brand-red), transparent, var(--brand-red));
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #111;
+            border: 1px solid #333;
+            padding: 1rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand-red);
+            box-shadow: 0 0 10px rgba(215, 0, 15, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--brand-red);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #b0000c;
+            box-shadow: 0 0 20px rgba(215, 0, 15, 0.6);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #000;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #333;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* --- Floating Action --- */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .fab {
+            width: 60px; height: 60px;
+            background: #222;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+        
+        .fab-main {
+            background: var(--brand-red);
+            border: none;
+            box-shadow: 0 0 15px var(--brand-red-glow);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(215, 0, 15, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(215, 0, 15, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(215, 0, 15, 0); }
+        }
+
+        /* RWD */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .service-row { flex-direction: column; }
+            .service-row.reverse { flex-direction: column; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; justify-content: flex-start; }
+            .timeline-item:nth-child(even) { margin-left: 0; }
+            .timeline-dot { left: 10px; right: auto; }
+            .timeline-item:nth-child(even) .timeline-dot { left: 10px; }
+            .profile-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">
+            <i class="fa-solid fa-user-secret"></i>
+            <span>大愛徵信社 - 林組長</span>
+        </div>
+        <a href="tel:0800000000" class="nav-contact">
+            <i class="fa-solid fa-phone"></i> 24H 急件
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">CODE NAME: FENG</div>
+            <h1>真相，只有一個<br><span>林其鋒 專案經理</span></h1>
+            <p>不講空話，只給真相。把你的麻煩，交給鋒哥處理。</p>
+            <a href="#contact" class="hero-btn">立即委託調查</a>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="agent-profile">
+        <div class="profile-container">
+            <div class="profile-text">
+                <h2>代號：鋒哥 (林組長)</h2>
+                <p>在徵信業界打滾十餘年，我看過太多謊言與背叛。我的原則很簡單：<strong>「受人之託，忠人之事」</strong>。我不喜歡那些華而不實的包裝，我只在乎能不能幫你拿到證據、解決問題。</p>
+                <p>無論是外遇蒐證、尋人查址，還是商業調查，我都會親自率領專案小組執行。因為我知道，你交給我的，不只是一個案件，而是你的人生。</p>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-box">
+                    <h3>15+</h3>
+                    <p>年實戰經驗</p>
+                </div>
+                <div class="stat-box">
+                    <h3>98%</h3>
+                    <p>委託破案率</p>
+                </div>
+                <div class="stat-box">
+                    <h3>24H</h3>
+                    <p>全天候待命</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Top1</h3>
+                    <p>指名推薦</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services (Z-Pattern) -->
+    <section class="services-section">
+        <div class="section-header">
+            <span>MISSION TYPES</span>
+            <h2>核心調查項目</h2>
+        </div>
+
+        <!-- Service 1 -->
+        <div class="service-row">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1551817958-c1e878363717?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="感情調查">
+            </div>
+            <div class="service-content">
+                <div class="service-icon"><i class="fa-solid fa-eye"></i></div>
+                <h3>感情調查 / 斬斷孽緣</h3>
+                <p>懷疑另一半不忠？別讓自己活在猜疑中。我們運用高科技跟監器材，精準鎖定行蹤，讓真相大白。</p>
+                <ul class="service-list">
+                    <li>全天候行蹤紀錄</li>
+                    <li>高畫質影音蒐證</li>
+                    <li>第三者背景調查</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-row reverse">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1575503802870-45de6a6217c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="尋人">
+            </div>
+            <div class="service-content">
+                <div class="service-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+                <h3>尋人特搜 / 債務協尋</h3>
+                <p>茫茫人海，找不到那個「他」？無論是跑路的債務人，還是離家的親人，只要有一絲線索，鋒哥就能幫你挖出來。</p>
+                <ul class="service-list">
+                    <li>大數據關聯肉搜</li>
+                    <li>實地查訪與埋伏</li>
+                    <li>債務協調談判</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-row">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="法律">
+            </div>
+            <div class="service-content">
+                <div class="service-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>法律佈局 / 離婚設計</h3>
+                <p>蒐證只是手段，解決問題才是目的。我們有強大的律師團隊，幫你設計最有利的談判籌碼。</p>
+                <ul class="service-list">
+                    <li>離婚協議談判</li>
+                    <li>監護權與財產爭取</li>
+                    <li>各類疑難雜症諮詢</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Workflow -->
+    <section class="workflow">
+        <div class="section-header">
+            <span>OPERATION PROCESS</span>
+            <h2>行動執行流程</h2>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>01. 接觸 (Contact)</h4>
+                    <p>透過 Line 或電話聯繫鋒哥，初步說明您的困境。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>02. 擬定 (Plan)</h4>
+                    <p>見面詳談，分析案件可行性，擬定作戰計畫並報價。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>03. 執行 (Action)</h4>
+                    <p>專案小組出動，即時回報進度，掌握關鍵證據。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>04. 結案 (Close)</h4>
+                    <p>交付完整報告，協助後續法律程序或談判。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-section" id="contact">
+        <div class="contact-box">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <span style="color:var(--brand-red)">CONFIDENTIAL</span>
+                <h2 style="font-size: 2rem;">秘密諮詢通道</h2>
+                <p style="color:#aaa;">您的資料將透過加密傳送，只有林組長看得到。</p>
+            </div>
+            
+            <form id="missionForm">
+                <input type="text" class="form-input" placeholder="您的稱呼 (代號亦可)" required>
+                <input type="text" class="form-input" placeholder="聯絡方式 (電話/Line)" required>
+                <select class="form-input" style="color:#aaa;">
+                    <option>請選擇委託項目</option>
+                    <option>外遇調查</option>
+                    <option>尋人查址</option>
+                    <option>感情挽回</option>
+                    <option>其他協助</option>
+                </select>
+                <button type="submit" class="submit-btn">發送委託訊號</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>大愛徵信社 - 林其鋒專案經理 | Copyright © 2023</p>
+        <p style="color: #444;">政府立案字號：12345678</p>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="fab-container">
+        <a href="#" class="fab"><i class="fa-brands fa-line"></i></a>
+        <a href="tel:0800000000" class="fab fab-main"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <script>
+        document.getElementById('missionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('鋒哥已收到您的委託訊號，將盡快進行加密通訊聯繫。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
